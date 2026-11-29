@@ -87,5 +87,16 @@ document.querySelectorAll('.game').forEach(game => {
   });
 });
 
+// Email：原始碼裡只存反轉的片段，訪客操作時才組出真正的地址，避免被爬蟲抓到
+const mail = document.getElementById('mail-link');
+const rev = s => s.split('').reverse().join('');
+const mailAddr = () => rev(mail.dataset.u) + '@' + rev(mail.dataset.d);
+const revealMail = () => {
+  mail.href = 'mailto:' + mailAddr();
+  mail.title = mailAddr();
+};
+['mouseenter', 'focus', 'touchstart'].forEach(ev => mail.addEventListener(ev, revealMail, { once: true, passive: true }));
+mail.addEventListener('click', revealMail);
+
 document.getElementById('year').textContent = new Date().getFullYear();
 applyLang();
