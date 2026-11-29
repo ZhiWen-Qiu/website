@@ -87,16 +87,13 @@ document.querySelectorAll('.game').forEach(game => {
   });
 });
 
-// Email：原始碼裡只存反轉的片段，訪客操作時才組出真正的地址，避免被爬蟲抓到
+// Email：原始碼裡只存反轉的片段，由 JavaScript 組出真正的地址再顯示，避免被只讀原始碼的爬蟲抓到
 const mail = document.getElementById('mail-link');
 const rev = s => s.split('').reverse().join('');
-const mailAddr = () => rev(mail.dataset.u) + '@' + rev(mail.dataset.d);
-const revealMail = () => {
-  mail.href = 'mailto:' + mailAddr();
-  mail.title = mailAddr();
-};
-['mouseenter', 'focus', 'touchstart'].forEach(ev => mail.addEventListener(ev, revealMail, { once: true, passive: true }));
-mail.addEventListener('click', revealMail);
+const mailAddr = rev(mail.dataset.u) + '@' + rev(mail.dataset.d);
+mail.href = 'mailto:' + mailAddr;
+mail.title = mailAddr;
+mail.querySelector('.contact-text').textContent = mailAddr;
 
 document.getElementById('year').textContent = new Date().getFullYear();
 applyLang();

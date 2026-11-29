@@ -46,10 +46,12 @@ a { color: var(--accent); }
 .side { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; }
 .contacts { display: flex; gap: 12px; }
 .contact {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 42px; height: 42px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 42px; padding: 0 16px 0 12px; border-radius: 999px;
   background: var(--card); border: 1px solid var(--border); color: var(--text);
+  text-decoration: none; font-size: .9rem; white-space: nowrap;
 }
+.contact svg { flex-shrink: 0; }
 .contact:hover { color: var(--accent); border-color: var(--accent); }
 .about h1 { margin: 0 0 8px; font-size: 2rem; }
 .about h2 { font-size: 1.15rem; margin: 24px 0 4px; }
