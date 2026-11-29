@@ -1,0 +1,81 @@
+:root {
+  --bg: #f7f6f2;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #666;
+  --accent: #2f6f4f;
+  --border: #e3e0d8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a;
+    --card: #222427;
+    --text: #e8e8e8;
+    --muted: #a0a0a0;
+    --accent: #7fc8a0;
+    --border: #33363a;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.7;
+}
+main { max-width: 900px; margin: 0 auto; padding: 48px 16px; }
+a { color: var(--accent); }
+
+.profile { display: flex; gap: 40px; align-items: flex-start; }
+.photo {
+  width: 220px; height: 220px; flex-shrink: 0;
+  object-fit: cover; border-radius: 50%;
+  border: 4px solid var(--card);
+  box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+.about h1 { margin: 0 0 8px; font-size: 2rem; }
+.about h2 { font-size: 1.15rem; margin: 24px 0 4px; }
+.about ul { padding-left: 1.2em; margin: 4px 0; }
+
+.games { margin-top: 56px; }
+.games > h2 { border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
+.game {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.game-cover { position: relative; text-align: center; padding: 32px 16px; }
+.game-title { margin: 0; font-size: 1.6rem; }
+.play {
+  display: block; margin: 20px auto 8px;
+  padding: 12px 28px; font-size: 1.1rem;
+  background: var(--accent); color: #fff;
+  border: none; border-radius: 999px; cursor: pointer;
+}
+.play:hover { filter: brightness(1.1); }
+.hint { color: var(--muted); font-size: .9rem; margin: 0; }
+
+.game iframe {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  border: 0; background: #000;
+}
+.game-bar {
+  display: flex; gap: 16px; align-items: center; justify-content: flex-end;
+  padding: 8px 12px;
+}
+.game-bar button {
+  background: none; border: 1px solid var(--border); color: var(--text);
+  padding: 4px 12px; border-radius: 6px; cursor: pointer;
+}
+
+footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px 16px 40px; }
+
+@media (max-width: 640px) {
+  .profile { flex-direction: column; align-items: center; text-align: center; gap: 20px; }
+  .about ul { text-align: left; display: inline-block; }
+  .photo { width: 180px; height: 180px; }
+}
