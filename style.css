@@ -46,13 +46,22 @@ a { color: var(--accent); }
 .side { display: flex; flex-direction: column; align-items: center; gap: 14px; flex-shrink: 0; }
 .contacts { display: flex; gap: 12px; }
 .contact {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 42px; padding: 0 16px 0 12px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 42px; padding: 0 6px 0 12px; border-radius: 999px;
   background: var(--card); border: 1px solid var(--border); color: var(--text);
-  text-decoration: none; font-size: .9rem; white-space: nowrap;
+  font-size: .9rem; white-space: nowrap;
 }
-.contact svg { flex-shrink: 0; }
-.contact:hover { color: var(--accent); border-color: var(--accent); }
+.contact svg { flex-shrink: 0; display: block; }
+.contact-icon { color: var(--text); display: inline-flex; }
+.contact-icon:hover { color: var(--accent); }
+.contact-text { user-select: all; cursor: text; }
+.copy-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  background: none; border: none; color: var(--muted); cursor: pointer;
+}
+.copy-btn:hover { color: var(--accent); background: var(--bg); }
+.copy-btn.copied { color: var(--accent); }
 .about h1 { margin: 0 0 8px; font-size: 2rem; }
 .about h2 { font-size: 1.15rem; margin: 24px 0 4px; }
 .about ul { padding-left: 1.2em; margin: 4px 0; }

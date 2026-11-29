@@ -3,13 +3,13 @@ const I18N = {
   zh: {
     file: 'about.md', htmlLang: 'zh-Hant', switchTo: 'EN',
     games: '遊戲作品', play: '▶ 開始玩', hint: '(~55MB)',
-    fullscreen: '全螢幕', close: '關閉遊戲', newTab: '在新分頁開啟',
+    fullscreen: '全螢幕', close: '關閉遊戲', copy: '複製信箱', copied: '已複製！', newTab: '在新分頁開啟',
     loadError: '無法載入自介（若是直接雙擊開啟 index.html，請改用本機伺服器預覽）。',
   },
   en: {
     file: 'about.en.md', htmlLang: 'en', switchTo: '中文',
     games: 'Games', play: '▶ Play', hint: '(~55MB)',
-    fullscreen: 'Fullscreen', close: 'Close game', newTab: 'Open in new tab',
+    fullscreen: 'Fullscreen', close: 'Close game', copy: 'Copy email', copied: 'Copied!', newTab: 'Open in new tab',
     loadError: 'Could not load the bio (serve the folder with a local web server instead of opening the file directly).',
   },
 };
@@ -88,12 +88,34 @@ document.querySelectorAll('.game').forEach(game => {
 });
 
 // Email：原始碼裡只存反轉的片段，由 JavaScript 組出真正的地址再顯示，避免被只讀原始碼的爬蟲抓到
-const mail = document.getElementById('mail-link');
+const mail = document.getElementById('mail');
 const rev = s => s.split('').reverse().join('');
 const mailAddr = rev(mail.dataset.u) + '@' + rev(mail.dataset.d);
-mail.href = 'mailto:' + mailAddr;
-mail.title = mailAddr;
+const mailLink = document.getElementById('mail-link');
+mailLink.href = 'mailto:' + mailAddr;
+mailLink.title = mailAddr;
 mail.querySelector('.contact-text').textContent = mailAddr;
+
+// 複製按鈕
+const copyBtn = mail.querySelector('.copy-btn');
+const COPY_ICON = copyBtn.innerHTML;
+const CHECK_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(mailAddr);
+  } catch {
+    getSelection().selectAllChildren(mail.querySelector('.contact-text'));
+    document.execCommand('copy');
+  }
+  copyBtn.innerHTML = CHECK_ICON;
+  copyBtn.title = I18N[lang].copied;
+  copyBtn.classList.add('copied');
+  setTimeout(() => {
+    copyBtn.innerHTML = COPY_ICON;
+    copyBtn.title = I18N[lang].copy;
+    copyBtn.classList.remove('copied');
+  }, 1500);
+});
 
 document.getElementById('year').textContent = new Date().getFullYear();
 applyLang();
