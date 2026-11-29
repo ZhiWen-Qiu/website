@@ -6,8 +6,8 @@ I love stories: animation, films, novels, games, any medium that can move people
 
 ## Education
 
-- M.S., Computer Science and Information Engineering, National Taiwan University
-- B.S., Mathematics, National Tsing Hua University
+- M.S., Computer Science and Information Engineering, National Taiwan University (Sep 2026 – present)
+- B.S., Mathematics, National Tsing Hua University (Sep 2018 – Jan 2023)
 
 ## Experience
 
