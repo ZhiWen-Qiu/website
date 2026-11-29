@@ -75,10 +75,13 @@ a { color: var(--accent); }
   display: flex; gap: 16px; align-items: center; justify-content: flex-end;
   padding: 8px 12px;
 }
-.game-bar button {
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0;
   background: none; border: 1px solid var(--border); color: var(--text);
-  padding: 4px 12px; border-radius: 6px; cursor: pointer;
+  border-radius: 6px; cursor: pointer;
 }
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 24px 16px 40px; }
 
