@@ -55,7 +55,8 @@ a { color: var(--accent); }
 .contact-icon { color: var(--text); display: inline-flex; }
 .contact-icon:hover { color: var(--accent); }
 .contact-text { user-select: all; cursor: text; }
-.about h1 { margin: 0 0 8px; font-size: 2rem; }
+.name { margin: 0; font-size: 1.6rem; line-height: 1.2; text-align: center; }
+.about > :first-child { margin-top: 0; }
 .about h2 { font-size: 1.15rem; margin: 24px 0 4px; }
 .about ul { padding-left: 1.2em; margin: 4px 0; }
 

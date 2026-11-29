@@ -31,8 +31,10 @@ function applyLang() {
     .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
     .then(md => {
       document.getElementById('about').innerHTML = marked.parse(md);
+      // 自介檔第一行的 # 名字 移到照片下方顯示
       const h1 = document.querySelector('#about h1');
-      if (h1) document.title = h1.textContent;
+      const nameEl = document.getElementById('name');
+      if (h1) { document.title = h1.textContent; nameEl.textContent = h1.textContent; h1.remove(); }
     })
     .catch(() => { document.getElementById('about').textContent = t.loadError; });
 }
