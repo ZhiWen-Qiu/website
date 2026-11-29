@@ -25,6 +25,14 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   line-height: 1.7;
 }
+.lang-switch { position: absolute; top: 16px; right: 16px; }
+.lang-switch button {
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 4px 14px; font-size: .9rem; cursor: pointer;
+}
+.lang-switch button:hover { border-color: var(--accent); color: var(--accent); }
+
 main { max-width: 900px; margin: 0 auto; padding: 48px 16px; }
 a { color: var(--accent); }
 

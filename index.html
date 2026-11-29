@@ -3,29 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZhiWen Qiu</title>
+  <title>邱志文 Zhi-Wen Qiu</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav class="lang-switch">
+    <button id="lang-btn" type="button">EN</button>
+  </nav>
+
   <main>
     <section class="profile">
-      <img class="photo" src="photo.jpg" alt="個人照片">
-      <article id="about" class="about">載入中…</article>
+      <img class="photo" src="photo.jpg" alt="Zhi-Wen Qiu">
+      <article id="about" class="about">…</article>
     </section>
 
     <section class="games">
-      <h2>遊戲作品</h2>
+      <h2 data-i18n="games">遊戲作品</h2>
       <div class="game" id="game-acorn-rush" data-src="games/acorn-rush/index.html">
         <div class="game-cover">
           <h3 class="game-title">Acorn Rush</h3>
-          <button class="play">▶ 開始玩 Acorn Rush</button>
-          <p class="hint">點擊後才會開始下載（約 55 MB）</p>
+          <button class="play" data-i18n="play">▶ 開始玩 Acorn Rush</button>
+          <p class="hint" data-i18n="hint">點擊後才會開始下載（約 55 MB）</p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© <span id="year"></span> ZhiWen Qiu</footer>
+  <footer>© <span id="year"></span> Zhi-Wen Qiu</footer>
 
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   <script src="main.js"></script>
