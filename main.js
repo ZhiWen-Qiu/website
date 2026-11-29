@@ -2,13 +2,13 @@
 const I18N = {
   zh: {
     file: 'about.md', htmlLang: 'zh-Hant', switchTo: 'EN',
-    games: '遊戲作品', play: '▶ 開始玩 Acorn Rush', hint: '點擊後才會開始下載（約 55 MB）',
+    games: '遊戲作品', play: '▶ 開始玩 Acorn Rush', hint: '(~55MB)',
     fullscreen: '全螢幕', newTab: '在新分頁開啟',
     loadError: '無法載入自介（若是直接雙擊開啟 index.html，請改用本機伺服器預覽）。',
   },
   en: {
     file: 'about.en.md', htmlLang: 'en', switchTo: '中文',
-    games: 'Games', play: '▶ Play Acorn Rush', hint: 'The game (~55 MB) loads only after you click.',
+    games: 'Games', play: '▶ Play Acorn Rush', hint: '(~55MB)',
     fullscreen: 'Fullscreen', newTab: 'Open in new tab',
     loadError: 'Could not load the bio (serve the folder with a local web server instead of opening the file directly).',
   },
