@@ -2,17 +2,22 @@
 const I18N = {
   zh: {
     file: 'about.md', htmlLang: 'zh-Hant', switchTo: 'EN',
-    games: '遊戲作品', play: '▶ 開始玩', hint: '(~55MB)',
+    games: '遊戲作品', play: '▶ 開始玩', hint: '(~55MB)', mobile: '手機版暫不開放，請用電腦遊玩',
     fullscreen: '全螢幕', close: '關閉遊戲', newTab: '在新分頁開啟',
     loadError: '無法載入自介（若是直接雙擊開啟 index.html，請改用本機伺服器預覽）。',
   },
   en: {
     file: 'about.en.md', htmlLang: 'en', switchTo: '中文',
-    games: 'Games', play: '▶ Play', hint: '(~55MB)',
+    games: 'Games', play: '▶ Play', hint: '(~55MB)', mobile: 'Not available on mobile. Please play on a computer.',
     fullscreen: 'Fullscreen', close: 'Close game', newTab: 'Open in new tab',
     loadError: 'Could not load the bio (serve the folder with a local web server instead of opening the file directly).',
   },
 };
+
+// 手機／平板（含 iPadOS 偽裝成 Mac 的情況）不開放遊戲
+const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+  || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+if (IS_MOBILE) document.documentElement.classList.add('mobile');
 
 let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
 
@@ -21,6 +26,7 @@ function applyLang() {
   document.documentElement.lang = t.htmlLang;
   document.getElementById('lang-btn').textContent = t.switchTo;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+  if (IS_MOBILE) document.querySelectorAll('.game .hint').forEach(el => { el.textContent = t.mobile; });
   document.querySelectorAll('[data-i18n-title]').forEach(el => {
     el.title = t[el.dataset.i18nTitle];
     el.setAttribute('aria-label', t[el.dataset.i18nTitle]);
@@ -66,6 +72,7 @@ function iconButton(icon, key, onClick) {
 // 遊戲：點按鈕後才建立 iframe 載入；按叉叉關閉並回到封面
 document.querySelectorAll('.game').forEach(game => {
   const cover = game.querySelector('.game-cover');
+  if (IS_MOBILE) { game.querySelector('.play').disabled = true; return; }
   game.querySelector('.play').addEventListener('click', () => {
     const t = I18N[lang];
     const iframe = document.createElement('iframe');
