@@ -4,7 +4,7 @@ Hi, I'm Zhi-Wen! I'm a master's student in Computer Science and Information Engi
 
 I love stories: animation, music, films, games, any medium that conveys emotion. I'm experimenting with all kinds of AI tools to make games. Below is a game I made with two classmates.
 
-I'm looking for passionate people to make games with. If you also think making games is cool, feel free to reach out!!
+If you also think making games is cool, we may develope game together. Feel free to reach out!!
 
 ## Education
 
